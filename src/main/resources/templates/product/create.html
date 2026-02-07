@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{_layout}">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Thêm sản phẩm</title>
+</head>
+<body>
+    <div layout:fragment="content" class="container body-content px-3">
+        <!-- Khung trang: Thêm sản phẩm -->
+        <div class="frame-page">
+            <div class="frame-header">
+                <h1 class="frame-title mb-0">Thêm sản phẩm mới</h1>
+            </div>
+            <div class="frame-body">
+                <p class="text-muted small mb-4">Điền thông tin bên dưới và nhấn <strong>Lưu sản phẩm</strong>.</p>
+                <form th:action="@{/products/create}" th:object="${product}" method="post" enctype="multipart/form-data" class="needs-validation">
+                    <div class="mb-3">
+                        <label for="name" class="form-label fw-medium">Tên sản phẩm</label>
+                        <input class="form-control" type="text" th:field="*{name}" id="name" placeholder="Nhập tên sản phẩm"/>
+                        <div class="validation-error" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="price" class="form-label fw-medium">Giá (VNĐ)</label>
+                        <input class="form-control" type="number" th:field="*{price}" id="price" placeholder="0" min="1"/>
+                        <div class="validation-error" th:if="${#fields.hasErrors('price')}" th:errors="*{price}"></div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="image" class="form-label fw-medium">Hình ảnh</label>
+                        <input class="form-control" type="file" id="image" name="imageProduct" accept="image/png,image/jpeg,image/jpg"/>
+                        <small class="text-muted">Định dạng: PNG, JPG. Không bắt buộc.</small>
+                        <div class="validation-error" th:if="${#fields.hasErrors('image')}" th:errors="*{image}"></div>
+                    </div>
+                    <div class="mb-4">
+                        <label for="category" class="form-label fw-medium">Danh mục</label>
+                        <select th:field="*{category.id}" class="form-select" id="category" name="category.id">
+                            <option value="">— Chọn danh mục —</option>
+                            <option th:each="cat : ${categories}" th:value="${cat.id}" th:text="${cat.name}"></option>
+                        </select>
+                        <div class="validation-error" th:if="${#fields.hasErrors('category')}" th:errors="*{category}"></div>
+                    </div>
+                    <hr class="my-4"/>
+                    <button type="submit" class="btn btn-success px-4 py-2 fw-medium">Lưu sản phẩm</button>
+                    <a th:href="@{/products}" class="btn btn-outline-secondary px-4 py-2 ms-2">Hủy</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
